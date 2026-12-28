@@ -43,7 +43,7 @@ case ${1:-} in
     --check) check ;;
     --setup) setup ;;
     --full) setup; mkdir -p "$MINE"; settings; ini 'full screen' true; run_game ;;
-    --window) setup; mkdir -p "$MINE"; settings; ini 'full screen' false; run_game ;;
+    --window) setup; mkdir -p "$MINE"; settings; ini 'full screen' false; ini 'horizontal resolution' 1280; ini 'vertical resolution' 720; run_game ;;
     --update) can_update || die "This folder was not made with git clone. Download the newest version instead; your saves/ and disc/ can be copied over."; update_scripts ;;
     --reset)
         [ -O "$DATA" ] || [ ! -e "$DATA" ] || die "Only $(stat -c %U "$DATA"), who installed the game, can remove it."

@@ -81,6 +81,7 @@ function Start-Game([string]$Full) {
     if (Test-GameRuns) { throw 'LEGO Island is already running.' }
     Set-Places
     if ($Full) { Set-Ini 'full screen' $Full }
+    if ($Full -eq 'false') { Set-Ini 'horizontal resolution' '1280'; Set-Ini 'vertical resolution' '720' }
     $p = Start-Process -FilePath $Exe -ArgumentList '--ini', "`"$Ini`"" -WorkingDirectory (Split-Path $Exe) -PassThru
     $p.WaitForExit()
 }
